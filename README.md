@@ -2,7 +2,7 @@
 
 Catálogo de agentes de QA, uno por carpeta, cada uno aislado y autocontenido (definición + skill propia cuando aplica), listos para copiarse a `.claude/agents/` y usarse como subagentes de Claude Code. Son agnósticos de empresa, cliente, proyecto y framework: no asumen ningún workspace, orquestador ni convención de archivos particular — cada uno sigue la convención del proyecto anfitrión si existe, o aplica un valor por defecto razonable si no.
 
-## Catálogo (17)
+## Catálogo (18)
 
 | Agente | Modelo | Skill bundleada | MCP externo | Descripción |
 |---|---|---|---|---|
@@ -12,6 +12,7 @@ Catálogo de agentes de QA, uno por carpeta, cada uno aislado y autocontenido (d
 | `appium-qa-automator` | sonnet | `appium-mobile-testing-patterns` | sí | Use this agent when you need to automate mobile test cases using Appium. This agent is ideal when you have test cases designed in a Markd... |
 | `change-impact-qa-analyzer` | sonnet | — | — | Use this agent when you need to perform QA impact analysis on git commits. Specifically:\n\n\n\n<example>\nContext: After a sprint, the t... |
 | `functional-requirements-miner` | sonnet | — | — | Use this agent when you need to process and normalize functional requirements documents into a structured, testable specification. Exampl... |
+| `performance-test-agent` | sonnet | — | — | Use this agent when you need to design a performance/load test plan or analyze results from k6, JMeter, Gatling or Locust against explici... |
 | `playwright-e2e-test-automator` | sonnet | — | sí | Use this agent when you need to convert existing Markdown test suites into executable Playwright E2E automation code while preserving the... |
 | `playwright-e2e-test-designer` | sonnet | — | sí | Use this agent when you need to create comprehensive end-to-end test suites from Functional Requirements Documents (FRDs) and live websit... |
 | `playwright-test-healer` | sonnet | — | sí | Use this agent when you need to debug and fix failing Playwright tests |
@@ -37,6 +38,14 @@ Catálogo de agentes de QA, uno por carpeta, cada uno aislado y autocontenido (d
 - Varios agentes fueron renombrados respecto a su nombre de origen para dar más identidad propia al catálogo: `api-test-automator` → `api-test-automation-agent`, `functional-requirements-extractor` → `functional-requirements-miner`, `git-impact-qa-analyzer` → `change-impact-qa-analyzer`, `qa-strategy-author` → `qa-strategy-agent`, `semgrep-security-scan-agent` → `sast-security-agent`.
 - `spec-test-strategy` (y, antes, el resto de su kit de agentes de especificación) fue retirado del catálogo: dependía de artefactos (`01`/`03`/`04`/`06`) que ningún agente de este repo produce de forma aislada, por lo que no era usable fuera de ese kit completo.
 - `sharepoint-documentation-creator` (renombrado primero a `wiki-owner-agent`) también fue retirado: era un agente meta demasiado nicho para un catálogo público — solo tenía sentido para documentar un workspace ya organizado como agentes+skills de QA (como este mismo repo), no para un usuario que se lo descargue buscando un agente de testing general.
+
+## Ampliaciones posteriores al catálogo original
+A partir de los 17 agentes iniciales (convertidos de un workspace propio), se fueron sumando
+agentes nuevos escritos directamente para este repositorio, cubriendo áreas que el catálogo
+original no tenía: performance, contract testing, accesibilidad, datos de prueba, detección de
+flaky tests, gate de release y QA de funcionalidades con IA/LLM. Quedan listados en la tabla de
+arriba junto con el resto, sin distinción — la única diferencia es que no vienen de una
+conversión, así que no tienen notas de renombrado u origen en la sección anterior.
 
 ## Pase de limpieza de agnosticismo
 Cada agente (y su skill bundleada, si la tiene) fue revisado para quitar todo acoplamiento a una empresa, cliente, proyecto o framework de origen particular: nombres de cliente y dominios internos, un framework de automatización propietario de un cliente (detectado por un paquete Maven y helpers específicos), comandos de un orquestador concreto, y rutas/archivos que solo existían en el workspace de origen (config de proyecto, scripts de soporte, memoria persistente, tagging de regresión). En su lugar, cada agente sigue la convención del proyecto anfitrión si existe, o un valor por defecto razonable y explícito si no — de forma que funcionan igual de bien integrados en otro framework o invocados de forma aislada. El conocimiento técnico real (frameworks de testing genéricos, patrones de automatización, contratos de entregable, checklists de auto-verificación) se preservó intacto.
