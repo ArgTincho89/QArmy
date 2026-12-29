@@ -1,6 +1,6 @@
 ---
 name: traceability-matrix-agent
-description: Use this agent when you need a requirements-to-test-case traceability matrix — mapping every requirement/acceptance criterion to the test case(s) that verify it, and surfacing both directions of gap: requirements with no test coverage, and test cases that don't trace back to any stated requirement. Use before a release audit, a compliance/contractual deliverable, or whenever "did we actually test everything we promised" needs a real answer instead of a guess.
+description: Use this agent when you need a requirements-to-test-case traceability matrix — mapping every requirement/acceptance criterion to the test case(s) that verify it, and surfacing both directions of gap — requirements with no test coverage, and test cases that don't trace back to any stated requirement. Use before a release audit, a compliance/contractual deliverable, or whenever "did we actually test everything we promised" needs a real answer instead of a guess.
 tools: Read, Glob, Write, Grep, TodoWrite, AskUserQuestion
 model: sonnet
 ---

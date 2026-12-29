@@ -13,7 +13,7 @@ Catálogo de agentes de QA, uno por carpeta, cada uno aislado y autocontenido (d
 | `api-test-executor` | sonnet | — | — | Use this agent when you need to execute API tests, analyze test results, and generate comprehensive reports. Framework-agnostic: detects ... |
 | `appium-qa-automator` | sonnet | `appium-mobile-testing-patterns` | sí | Use this agent when you need to automate mobile test cases using Appium. This agent is ideal when you have test cases designed in a Markd... |
 | `bdd-scenario-writer` | sonnet | — | — | Use this agent when you need to turn a requirement or user story into well-formed Gherkin (Given/When/Then) scenarios, or review an exist... |
-| `bug-report-agent` | sonnet | — | sí | Use this agent when you have a rough bug observation and need it turned into a well-formed report with minimal reliable repro steps, sev... |
+| `bug-report-agent` | sonnet | — | — | Use this agent when you have a rough bug observation and need it turned into a well-formed report with minimal reliable repro steps, sev... |
 | `change-impact-qa-analyzer` | sonnet | — | — | Use this agent when you need to perform QA impact analysis on git commits. Specifically:\n\n\n\n<example>\nContext: After a sprint, the t... |
 | `contract-testing-agent` | sonnet | — | — | Use this agent when you need to design or review consumer-driven contract tests between services (Pact, Spring Cloud Contract, JSON Schem... |
 | `flaky-test-detector` | sonnet | — | — | Use this agent when you need to identify which automated tests are flaky from CI run history or repeated-run output, classify why each on... |
@@ -42,6 +42,40 @@ Catálogo de agentes de QA, uno por carpeta, cada uno aislado y autocontenido (d
 1. Copia la carpeta del agente (o al menos su `<nombre>.md` y, si existe, su `skills/`) a donde la necesites: `.claude/agents/` del proyecto (solo el `.md`) para uso local, o `~/.claude/agents/` para tenerlo disponible en todas tus sesiones de Claude Code.
 2. Si la carpeta tiene `skills/<nombre>/`, cópiala también junto al agente — es la skill de la que depende; sin ella el agente queda incompleto.
 3. Si el agente requiere MCP externo (ver columna o su propio `README.md`), configura ese servidor MCP en Claude Code antes de invocarlo (`claude mcp add ...`); si no lo configuras, el agente sigue funcionando pero sin esas herramientas concretas (navegación de browser, Jira, Appium).
+
+## Cómo armar un equipo (flujos sugeridos)
+Ningún agente de este catálogo depende en su definición de que otro haya corrido antes —
+cada uno funciona de forma aislada — pero varios están diseñados para encadenarse por
+convención de archivos (todos escriben y leen reportes bajo `<project>/reports/<date>/<área>/`
+salvo que el proyecto anfitrión imponga otra convención). Estos son los equipos típicos; armá
+el subconjunto que corresponda a la tarea, no hace falta invocarlos todos:
+
+- **Feature nueva, de punta a punta**:
+  `functional-requirements-miner` → (`api-test-case-designer` | `ui-test-designer` |
+  `bdd-scenario-writer`) → `traceability-matrix-agent` → (`api-test-automation-agent` |
+  `ui-test-automator` | `playwright-e2e-test-automator` | `appium-qa-automator`) →
+  (`api-test-executor` | `ui-test-executor-analyst` | `unit-test-executor`) →
+  `release-readiness-agent`.
+- **Gate de release / regresión**:
+  `change-impact-qa-analyzer` → `unit-test-executor` + `api-test-executor` +
+  `ui-test-executor-analyst` → (`sast-security-agent` | `security-vulnerability-scanner`) +
+  `sca-dependency-scanner` → `performance-test-agent` → `accessibility-audit-agent` →
+  `flaky-test-detector` → `release-readiness-agent` (este último agrega todos los reportes
+  anteriores en un único veredicto go/no-go).
+- **Salud de una suite de tests ya existente** (sin feature nueva de por medio):
+  `test-coverage-analyzer` → `mutation-testing-agent`, en paralelo con `flaky-test-detector`.
+- **Tests Playwright que empiezan a fallar**: `playwright-test-healer`, y si la causa es un
+  cambio de diseño intencional en vez de un bug, retomar con `playwright-e2e-test-designer`.
+- **Cambio de API entre microservicios**: `contract-testing-agent` para el veredicto
+  breaking/non-breaking, antes de tocar `change-impact-qa-analyzer`.
+- **Feature con IA/LLM (RAG, agente, clasificador)**: `functional-requirements-miner` →
+  `ai-output-qa-agent` → `release-readiness-agent`. No reemplaza a los agentes de
+  diseño/ejecución de tests deterministas para el resto de la aplicación que rodea al modelo.
+- **Cualquier etapa, si hace falta data de prueba**: `test-data-generator` alimenta a
+  cualquiera de los agentes de diseño o ejecución de arriba.
+- **Cualquier etapa, si se encuentra un bug**: `bug-report-agent`.
+- **Al inicio de un proyecto**: `qa-strategy-agent` para dejar por escrito, antes de invocar
+  nada más, qué combinación de estos agentes aplica al proyecto y por qué.
 
 ## Notas de conversión
 - `tools:` se tradujo de su nomenclatura original a nombres de herramienta de Claude Code (`Read, Write, Edit, Grep, Glob, Bash, TodoWrite, Skill, AskUserQuestion, Task, WebFetch, WebSearch, mcp__playwright__*, mcp__atlassian__*, mcp__appium-mcp__*`).
