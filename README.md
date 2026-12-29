@@ -2,7 +2,7 @@
 
 Catálogo de agentes de QA, uno por carpeta, cada uno aislado y autocontenido (definición + skill propia cuando aplica), listos para copiarse a `.claude/agents/` y usarse como subagentes de Claude Code. Son agnósticos de empresa, cliente, proyecto y framework: no asumen ningún workspace, orquestador ni convención de archivos particular — cada uno sigue la convención del proyecto anfitrión si existe, o aplica un valor por defecto razonable si no.
 
-## Catálogo (21)
+## Catálogo (22)
 
 | Agente | Modelo | Skill bundleada | MCP externo | Descripción |
 |---|---|---|---|---|
@@ -13,6 +13,7 @@ Catálogo de agentes de QA, uno por carpeta, cada uno aislado y autocontenido (d
 | `appium-qa-automator` | sonnet | `appium-mobile-testing-patterns` | sí | Use this agent when you need to automate mobile test cases using Appium. This agent is ideal when you have test cases designed in a Markd... |
 | `change-impact-qa-analyzer` | sonnet | — | — | Use this agent when you need to perform QA impact analysis on git commits. Specifically:\n\n\n\n<example>\nContext: After a sprint, the t... |
 | `contract-testing-agent` | sonnet | — | — | Use this agent when you need to design or review consumer-driven contract tests between services (Pact, Spring Cloud Contract, JSON Schem... |
+| `flaky-test-detector` | sonnet | — | — | Use this agent when you need to identify which automated tests are flaky from CI run history or repeated-run output, classify why each on... |
 | `functional-requirements-miner` | sonnet | — | — | Use this agent when you need to process and normalize functional requirements documents into a structured, testable specification. Exampl... |
 | `performance-test-agent` | sonnet | — | — | Use this agent when you need to design a performance/load test plan or analyze results from k6, JMeter, Gatling or Locust against explici... |
 | `playwright-e2e-test-automator` | sonnet | — | sí | Use this agent when you need to convert existing Markdown test suites into executable Playwright E2E automation code while preserving the... |
