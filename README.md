@@ -2,7 +2,7 @@
 
 Catálogo de agentes de QA, uno por carpeta, cada uno aislado y autocontenido (definición + skill propia cuando aplica), listos para copiarse a `.claude/agents/` y usarse como subagentes de Claude Code. Son agnósticos de empresa, cliente, proyecto y framework: no asumen ningún workspace, orquestador ni convención de archivos particular — cada uno sigue la convención del proyecto anfitrión si existe, o aplica un valor por defecto razonable si no.
 
-## Catálogo (20)
+## Catálogo (21)
 
 | Agente | Modelo | Skill bundleada | MCP externo | Descripción |
 |---|---|---|---|---|
@@ -21,6 +21,7 @@ Catálogo de agentes de QA, uno por carpeta, cada uno aislado y autocontenido (d
 | `qa-strategy-agent` | sonnet | — | sí | Use this agent when you need to produce a formal, client-facing Quality Strategy document (.md) for a project. The agent gathers project ... |
 | `sast-security-agent` | sonnet | `semgrep` | — | SAST agent wrapper built on Semgrep static analysis scanning. Delegates to the semgrep skill for implementation details. |
 | `security-vulnerability-scanner` | opus | — | — | Use this agent when you need to perform static security analysis on code changes, particularly after commits are made or when reviewing p... |
+| `test-data-generator` | sonnet | — | — | Use this agent when you need realistic synthetic test data for a schema, API payload or database table — including edge-case and boundar... |
 | `ui-test-automator` | sonnet | `e2e-automation-testing-patterns` | sí | Agent wrapper for UI test automation. Delegates to the e2e-automation-testing-patterns skill for implementation details. Supports any fra... |
 | `ui-test-designer` | sonnet | `e2e-test-design` | — | Agent wrapper for UI test case design. Delegates to the e2e-test-design skill for implementation details. |
 | `ui-test-executor-analyst` | sonnet | — | — | Use this agent when you need to execute UI automated tests, analyze test results, and generate comprehensive reports. This agent should b... |
