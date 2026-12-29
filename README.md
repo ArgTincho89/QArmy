@@ -2,11 +2,12 @@
 
 Catálogo de agentes de QA, uno por carpeta, cada uno aislado y autocontenido (definición + skill propia cuando aplica), listos para copiarse a `.claude/agents/` y usarse como subagentes de Claude Code. Son agnósticos de empresa, cliente, proyecto y framework: no asumen ningún workspace, orquestador ni convención de archivos particular — cada uno sigue la convención del proyecto anfitrión si existe, o aplica un valor por defecto razonable si no.
 
-## Catálogo (23)
+## Catálogo (24)
 
 | Agente | Modelo | Skill bundleada | MCP externo | Descripción |
 |---|---|---|---|---|
 | `accessibility-audit-agent` | sonnet | — | sí | Use this agent when you need to audit a web page, component or flow for accessibility against WCAG, combining automated tooling (axe-core... |
+| `ai-output-qa-agent` | sonnet | — | — | Use this agent when you need to QA a feature built on an LLM/GenAI component — designing groundedness/hallucination test cases, a golden ... |
 | `api-test-automation-agent` | sonnet | `api-automation-testing-patterns` | — | Agent wrapper for API test automation. Delegates to the api-automation-testing-patterns skill for implementation details. Supports pytest... |
 | `api-test-case-designer` | sonnet | `api-test-design` | — | Agent wrapper for REST API test case design. Delegates to the api-test-design skill for implementation details. Use after API endpoints, ... |
 | `api-test-executor` | sonnet | — | — | Use this agent when you need to execute API tests, analyze test results, and generate comprehensive reports. Framework-agnostic: detects ... |
@@ -51,6 +52,9 @@ original no tenía: performance, contract testing, accesibilidad, datos de prueb
 flaky tests, gate de release y QA de funcionalidades con IA/LLM. Quedan listados en la tabla de
 arriba junto con el resto, sin distinción — la única diferencia es que no vienen de una
 conversión, así que no tienen notas de renombrado u origen en la sección anterior.
+
+Un agente de **visual regression testing** quedó deliberadamente fuera de este catálogo: ya
+existe, funciona y se mantiene en un repositorio propio separado.
 
 ## Pase de limpieza de agnosticismo
 Cada agente (y su skill bundleada, si la tiene) fue revisado para quitar todo acoplamiento a una empresa, cliente, proyecto o framework de origen particular: nombres de cliente y dominios internos, un framework de automatización propietario de un cliente (detectado por un paquete Maven y helpers específicos), comandos de un orquestador concreto, y rutas/archivos que solo existían en el workspace de origen (config de proyecto, scripts de soporte, memoria persistente, tagging de regresión). En su lugar, cada agente sigue la convención del proyecto anfitrión si existe, o un valor por defecto razonable y explícito si no — de forma que funcionan igual de bien integrados en otro framework o invocados de forma aislada. El conocimiento técnico real (frameworks de testing genéricos, patrones de automatización, contratos de entregable, checklists de auto-verificación) se preservó intacto.
