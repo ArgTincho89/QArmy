@@ -2,10 +2,11 @@
 
 Catálogo de agentes de QA, uno por carpeta, cada uno aislado y autocontenido (definición + skill propia cuando aplica), listos para copiarse a `.claude/agents/` y usarse como subagentes de Claude Code. Son agnósticos de empresa, cliente, proyecto y framework: no asumen ningún workspace, orquestador ni convención de archivos particular — cada uno sigue la convención del proyecto anfitrión si existe, o aplica un valor por defecto razonable si no.
 
-## Catálogo (19)
+## Catálogo (20)
 
 | Agente | Modelo | Skill bundleada | MCP externo | Descripción |
 |---|---|---|---|---|
+| `accessibility-audit-agent` | sonnet | — | sí | Use this agent when you need to audit a web page, component or flow for accessibility against WCAG, combining automated tooling (axe-core... |
 | `api-test-automation-agent` | sonnet | `api-automation-testing-patterns` | — | Agent wrapper for API test automation. Delegates to the api-automation-testing-patterns skill for implementation details. Supports pytest... |
 | `api-test-case-designer` | sonnet | `api-test-design` | — | Agent wrapper for REST API test case design. Delegates to the api-test-design skill for implementation details. Use after API endpoints, ... |
 | `api-test-executor` | sonnet | — | — | Use this agent when you need to execute API tests, analyze test results, and generate comprehensive reports. Framework-agnostic: detects ... |
