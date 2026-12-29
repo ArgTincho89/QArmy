@@ -2,7 +2,7 @@
 
 Catálogo de agentes de QA, uno por carpeta, cada uno aislado y autocontenido (definición + skill propia cuando aplica), listos para copiarse a `.claude/agents/` y usarse como subagentes de Claude Code. Son agnósticos de empresa, cliente, proyecto y framework: no asumen ningún workspace, orquestador ni convención de archivos particular — cada uno sigue la convención del proyecto anfitrión si existe, o aplica un valor por defecto razonable si no.
 
-## Catálogo (22)
+## Catálogo (23)
 
 | Agente | Modelo | Skill bundleada | MCP externo | Descripción |
 |---|---|---|---|---|
@@ -20,6 +20,7 @@ Catálogo de agentes de QA, uno por carpeta, cada uno aislado y autocontenido (d
 | `playwright-e2e-test-designer` | sonnet | — | sí | Use this agent when you need to create comprehensive end-to-end test suites from Functional Requirements Documents (FRDs) and live websit... |
 | `playwright-test-healer` | sonnet | — | sí | Use this agent when you need to debug and fix failing Playwright tests |
 | `qa-strategy-agent` | sonnet | — | sí | Use this agent when you need to produce a formal, client-facing Quality Strategy document (.md) for a project. The agent gathers project ... |
+| `release-readiness-agent` | sonnet | — | — | Use this agent when you need a single go/no-go verdict for a release, aggregating existing QA signals (test execution, security, perform... |
 | `sast-security-agent` | sonnet | `semgrep` | — | SAST agent wrapper built on Semgrep static analysis scanning. Delegates to the semgrep skill for implementation details. |
 | `security-vulnerability-scanner` | opus | — | — | Use this agent when you need to perform static security analysis on code changes, particularly after commits are made or when reviewing p... |
 | `test-data-generator` | sonnet | — | — | Use this agent when you need realistic synthetic test data for a schema, API payload or database table — including edge-case and boundar... |
