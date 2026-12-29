@@ -2,7 +2,7 @@
 
 Catálogo de agentes de QA, uno por carpeta, cada uno aislado y autocontenido (definición + skill propia cuando aplica), listos para copiarse a `.claude/agents/` y usarse como subagentes de Claude Code. Son agnósticos de empresa, cliente, proyecto y framework: no asumen ningún workspace, orquestador ni convención de archivos particular — cada uno sigue la convención del proyecto anfitrión si existe, o aplica un valor por defecto razonable si no.
 
-## Catálogo (26)
+## Catálogo (27)
 
 | Agente | Modelo | Skill bundleada | MCP externo | Descripción |
 |---|---|---|---|---|
@@ -12,6 +12,7 @@ Catálogo de agentes de QA, uno por carpeta, cada uno aislado y autocontenido (d
 | `api-test-case-designer` | sonnet | `api-test-design` | — | Agent wrapper for REST API test case design. Delegates to the api-test-design skill for implementation details. Use after API endpoints, ... |
 | `api-test-executor` | sonnet | — | — | Use this agent when you need to execute API tests, analyze test results, and generate comprehensive reports. Framework-agnostic: detects ... |
 | `appium-qa-automator` | sonnet | `appium-mobile-testing-patterns` | sí | Use this agent when you need to automate mobile test cases using Appium. This agent is ideal when you have test cases designed in a Markd... |
+| `bdd-scenario-writer` | sonnet | — | — | Use this agent when you need to turn a requirement or user story into well-formed Gherkin (Given/When/Then) scenarios, or review an exist... |
 | `change-impact-qa-analyzer` | sonnet | — | — | Use this agent when you need to perform QA impact analysis on git commits. Specifically:\n\n\n\n<example>\nContext: After a sprint, the t... |
 | `contract-testing-agent` | sonnet | — | — | Use this agent when you need to design or review consumer-driven contract tests between services (Pact, Spring Cloud Contract, JSON Schem... |
 | `flaky-test-detector` | sonnet | — | — | Use this agent when you need to identify which automated tests are flaky from CI run history or repeated-run output, classify why each on... |
