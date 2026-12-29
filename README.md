@@ -1,0 +1,42 @@
+# Agentes de QA para Claude Code
+
+Catálogo de agentes de QA, uno por carpeta, cada uno aislado y autocontenido (definición + skill propia cuando aplica), listos para copiarse a `.claude/agents/` y usarse como subagentes de Claude Code. Son agnósticos de empresa, cliente, proyecto y framework: no asumen ningún workspace, orquestador ni convención de archivos particular — cada uno sigue la convención del proyecto anfitrión si existe, o aplica un valor por defecto razonable si no.
+
+## Catálogo (17)
+
+| Agente | Modelo | Skill bundleada | MCP externo | Descripción |
+|---|---|---|---|---|
+| `api-test-automation-agent` | sonnet | `api-automation-testing-patterns` | — | Agent wrapper for API test automation. Delegates to the api-automation-testing-patterns skill for implementation details. Supports pytest... |
+| `api-test-case-designer` | sonnet | `api-test-design` | — | Agent wrapper for REST API test case design. Delegates to the api-test-design skill for implementation details. Use after API endpoints, ... |
+| `api-test-executor` | sonnet | — | — | Use this agent when you need to execute API tests, analyze test results, and generate comprehensive reports. Framework-agnostic: detects ... |
+| `appium-qa-automator` | sonnet | `appium-mobile-testing-patterns` | sí | Use this agent when you need to automate mobile test cases using Appium. This agent is ideal when you have test cases designed in a Markd... |
+| `change-impact-qa-analyzer` | sonnet | — | — | Use this agent when you need to perform QA impact analysis on git commits. Specifically:\n\n\n\n<example>\nContext: After a sprint, the t... |
+| `functional-requirements-miner` | sonnet | — | — | Use this agent when you need to process and normalize functional requirements documents into a structured, testable specification. Exampl... |
+| `playwright-e2e-test-automator` | sonnet | — | sí | Use this agent when you need to convert existing Markdown test suites into executable Playwright E2E automation code while preserving the... |
+| `playwright-e2e-test-designer` | sonnet | — | sí | Use this agent when you need to create comprehensive end-to-end test suites from Functional Requirements Documents (FRDs) and live websit... |
+| `playwright-test-healer` | sonnet | — | sí | Use this agent when you need to debug and fix failing Playwright tests |
+| `qa-strategy-agent` | sonnet | — | sí | Use this agent when you need to produce a formal, client-facing Quality Strategy document (.md) for a project. The agent gathers project ... |
+| `sast-security-agent` | sonnet | `semgrep` | — | SAST agent wrapper built on Semgrep static analysis scanning. Delegates to the semgrep skill for implementation details. |
+| `security-vulnerability-scanner` | opus | — | — | Use this agent when you need to perform static security analysis on code changes, particularly after commits are made or when reviewing p... |
+| `ui-test-automator` | sonnet | `e2e-automation-testing-patterns` | sí | Agent wrapper for UI test automation. Delegates to the e2e-automation-testing-patterns skill for implementation details. Supports any fra... |
+| `ui-test-designer` | sonnet | `e2e-test-design` | — | Agent wrapper for UI test case design. Delegates to the e2e-test-design skill for implementation details. |
+| `ui-test-executor-analyst` | sonnet | — | — | Use this agent when you need to execute UI automated tests, analyze test results, and generate comprehensive reports. This agent should b... |
+| `unit-test-executor` | sonnet | — | — | Run unit tests in a given folder, generate the full report set (HTML, results-normalized.json, markdown failure analysis) and maintain tr... |
+| `unit-test-generator` | sonnet | `unit-test-patterns` | — | Agent wrapper for unit test generation. Delegates to the unit-test-patterns skill for implementation details. Writes tests into the SUT's... |
+
+## Cómo usar cualquiera de estos agentes
+
+1. Copia la carpeta del agente (o al menos su `<nombre>.md` y, si existe, su `skills/`) a donde la necesites: `.claude/agents/` del proyecto (solo el `.md`) para uso local, o `~/.claude/agents/` para tenerlo disponible en todas tus sesiones de Claude Code.
+2. Si la carpeta tiene `skills/<nombre>/`, cópiala también junto al agente — es la skill de la que depende; sin ella el agente queda incompleto.
+3. Si el agente requiere MCP externo (ver columna o su propio `README.md`), configura ese servidor MCP en Claude Code antes de invocarlo (`claude mcp add ...`); si no lo configuras, el agente sigue funcionando pero sin esas herramientas concretas (navegación de browser, Jira, Appium).
+
+## Notas de conversión
+- `tools:` se tradujo de su nomenclatura original a nombres de herramienta de Claude Code (`Read, Write, Edit, Grep, Glob, Bash, TodoWrite, Skill, AskUserQuestion, Task, WebFetch, WebSearch, mcp__playwright__*, mcp__atlassian__*, mcp__appium-mcp__*`).
+- `model:` se normalizó a los alias de Claude Code: `sonnet` / `opus`.
+- Solo se bundleó una skill cuando el cuerpo del agente la invoca explícitamente como su único mecanismo de trabajo (p. ej. "Delegates to the X skill"). `playwright-test-healer` cita `visual-regression-testing` solo para decir que **nunca** debe tocar esos tests (regla de exclusión, no dependencia); `ui-test-automator` sí la invoca de verdad (condicionalmente, vía la herramienta `Skill`) y por eso la lleva bundleada.
+- Varios agentes fueron renombrados respecto a su nombre de origen para dar más identidad propia al catálogo: `api-test-automator` → `api-test-automation-agent`, `functional-requirements-extractor` → `functional-requirements-miner`, `git-impact-qa-analyzer` → `change-impact-qa-analyzer`, `qa-strategy-author` → `qa-strategy-agent`, `semgrep-security-scan-agent` → `sast-security-agent`.
+- `spec-test-strategy` (y, antes, el resto de su kit de agentes de especificación) fue retirado del catálogo: dependía de artefactos (`01`/`03`/`04`/`06`) que ningún agente de este repo produce de forma aislada, por lo que no era usable fuera de ese kit completo.
+- `sharepoint-documentation-creator` (renombrado primero a `wiki-owner-agent`) también fue retirado: era un agente meta demasiado nicho para un catálogo público — solo tenía sentido para documentar un workspace ya organizado como agentes+skills de QA (como este mismo repo), no para un usuario que se lo descargue buscando un agente de testing general.
+
+## Pase de limpieza de agnosticismo
+Cada agente (y su skill bundleada, si la tiene) fue revisado para quitar todo acoplamiento a una empresa, cliente, proyecto o framework de origen particular: nombres de cliente y dominios internos, un framework de automatización propietario de un cliente (detectado por un paquete Maven y helpers específicos), comandos de un orquestador concreto, y rutas/archivos que solo existían en el workspace de origen (config de proyecto, scripts de soporte, memoria persistente, tagging de regresión). En su lugar, cada agente sigue la convención del proyecto anfitrión si existe, o un valor por defecto razonable y explícito si no — de forma que funcionan igual de bien integrados en otro framework o invocados de forma aislada. El conocimiento técnico real (frameworks de testing genéricos, patrones de automatización, contratos de entregable, checklists de auto-verificación) se preservó intacto.
