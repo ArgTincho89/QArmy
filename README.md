@@ -2,7 +2,7 @@
 
 Catálogo de agentes de QA, uno por carpeta, cada uno aislado y autocontenido (definición + skill propia cuando aplica), listos para copiarse a `.claude/agents/` y usarse como subagentes de Claude Code. Son agnósticos de empresa, cliente, proyecto y framework: no asumen ningún workspace, orquestador ni convención de archivos particular — cada uno sigue la convención del proyecto anfitrión si existe, o aplica un valor por defecto razonable si no.
 
-## Catálogo (29)
+## Catálogo (30)
 
 | Agente | Modelo | Skill bundleada | MCP externo | Descripción |
 |---|---|---|---|---|
@@ -30,6 +30,7 @@ Catálogo de agentes de QA, uno por carpeta, cada uno aislado y autocontenido (d
 | `security-vulnerability-scanner` | opus | — | — | Use this agent when you need to perform static security analysis on code changes, particularly after commits are made or when reviewing p... |
 | `test-coverage-analyzer` | sonnet | — | — | Use this agent when you need to interpret a code-coverage report in terms of actual risk rather than a single percentage — finding untest... |
 | `test-data-generator` | sonnet | — | — | Use this agent when you need realistic synthetic test data for a schema, API payload or database table — including edge-case and boundar... |
+| `traceability-matrix-agent` | sonnet | — | — | Use this agent when you need a requirements-to-test-case traceability matrix, surfacing both requirements with no test coverage and test... |
 | `ui-test-automator` | sonnet | `e2e-automation-testing-patterns` | sí | Agent wrapper for UI test automation. Delegates to the e2e-automation-testing-patterns skill for implementation details. Supports any fra... |
 | `ui-test-designer` | sonnet | `e2e-test-design` | — | Agent wrapper for UI test case design. Delegates to the e2e-test-design skill for implementation details. |
 | `ui-test-executor-analyst` | sonnet | — | — | Use this agent when you need to execute UI automated tests, analyze test results, and generate comprehensive reports. This agent should b... |
@@ -54,10 +55,11 @@ Catálogo de agentes de QA, uno por carpeta, cada uno aislado y autocontenido (d
 A partir de los 17 agentes iniciales (convertidos de un workspace propio), se fueron sumando
 agentes nuevos escritos directamente para este repositorio, cubriendo áreas que el catálogo
 original no tenía: performance, contract testing, accesibilidad, datos de prueba, detección de
-flaky tests, gate de release, QA de funcionalidades con IA/LLM, análisis de dependencias (SCA)
-y análisis de cobertura por riesgo. Quedan listados en la tabla de
-arriba junto con el resto, sin distinción — la única diferencia es que no vienen de una
-conversión, así que no tienen notas de renombrado u origen en la sección anterior.
+flaky tests, gate de release, QA de funcionalidades con IA/LLM, análisis de dependencias (SCA),
+análisis de cobertura por riesgo, escritura/revisión de Gherkin/BDD, mutation testing, reportes
+de bugs y matrices de trazabilidad. Quedan listados en la tabla de arriba junto con el resto,
+sin distinción — la única diferencia es que no vienen de una conversión, así que no tienen
+notas de renombrado u origen en la sección anterior.
 
 Un agente de **visual regression testing** quedó deliberadamente fuera de este catálogo: ya
 existe, funciona y se mantiene en un repositorio propio separado.
