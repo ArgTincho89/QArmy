@@ -2,7 +2,7 @@
 
 Catálogo de agentes de QA, uno por carpeta, cada uno aislado y autocontenido (definición + skill propia cuando aplica), listos para copiarse a `.claude/agents/` y usarse como subagentes de Claude Code. Son agnósticos de empresa, cliente, proyecto y framework: no asumen ningún workspace, orquestador ni convención de archivos particular — cada uno sigue la convención del proyecto anfitrión si existe, o aplica un valor por defecto razonable si no.
 
-## Catálogo (27)
+## Catálogo (28)
 
 | Agente | Modelo | Skill bundleada | MCP externo | Descripción |
 |---|---|---|---|---|
@@ -17,6 +17,7 @@ Catálogo de agentes de QA, uno por carpeta, cada uno aislado y autocontenido (d
 | `contract-testing-agent` | sonnet | — | — | Use this agent when you need to design or review consumer-driven contract tests between services (Pact, Spring Cloud Contract, JSON Schem... |
 | `flaky-test-detector` | sonnet | — | — | Use this agent when you need to identify which automated tests are flaky from CI run history or repeated-run output, classify why each on... |
 | `functional-requirements-miner` | sonnet | — | — | Use this agent when you need to process and normalize functional requirements documents into a structured, testable specification. Exampl... |
+| `mutation-testing-agent` | sonnet | — | — | Use this agent when you need to know whether a test suite actually catches bugs, not just executes code, via mutation testing (Stryker, P... |
 | `performance-test-agent` | sonnet | — | — | Use this agent when you need to design a performance/load test plan or analyze results from k6, JMeter, Gatling or Locust against explici... |
 | `playwright-e2e-test-automator` | sonnet | — | sí | Use this agent when you need to convert existing Markdown test suites into executable Playwright E2E automation code while preserving the... |
 | `playwright-e2e-test-designer` | sonnet | — | sí | Use this agent when you need to create comprehensive end-to-end test suites from Functional Requirements Documents (FRDs) and live websit... |
