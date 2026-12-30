@@ -1,3 +1,5 @@
+**Español** | [English](README.en.md)
+
 # functional-requirements-miner
 
 Convierte documentación de requisitos cruda (notas de proyecto, FRDs, actas) en una

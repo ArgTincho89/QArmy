@@ -1,3 +1,5 @@
+**Español** | [English](README.en.md)
+
 # api-test-executor
 
 Ejecuta una suite de tests de API ya existente (detecta sola si es pytest, Playwright,

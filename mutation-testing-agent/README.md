@@ -1,3 +1,5 @@
+**Español** | [English](README.en.md)
+
 # mutation-testing-agent
 
 Evalúa si una suite de tests realmente detecta bugs, no solo ejecuta código, corriendo o

@@ -1,3 +1,5 @@
+**Español** | [English](README.en.md)
+
 # playwright-e2e-test-designer
 
 Diseña una suite E2E nueva combinando un documento de requerimientos funcionales (FRD) con **exploración en vivo del sitio real** — navega la aplicación, mapea páginas/flujos/roles, y funda cada test case en selectores y comportamiento reales observados, no adivinados. Produce su propio formato Markdown (`Suite_Name`/`ID`/`TC_Name`/Traceability Matrix).

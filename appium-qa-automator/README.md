@@ -1,3 +1,5 @@
+**Español** | [English](README.en.md)
+
 # appium-qa-automator
 
 Convierte casos de prueba manuales escritos en Markdown en tests Appium automatizados para

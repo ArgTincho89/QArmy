@@ -1,3 +1,5 @@
+**Español** | [English](README.en.md)
+
 # test-coverage-analyzer
 
 Interpreta un reporte de cobertura de código (lcov, Cobertura, JaCoCo, Istanbul/nyc,

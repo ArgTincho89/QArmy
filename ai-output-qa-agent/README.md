@@ -1,3 +1,5 @@
+**Español** | [English](README.en.md)
+
 # ai-output-qa-agent
 
 Hace QA de features construidas sobre un LLM/GenAI (RAG, agentes, resumidores, clasificadores

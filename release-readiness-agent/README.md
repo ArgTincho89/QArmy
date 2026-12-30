@@ -1,3 +1,5 @@
+**Español** | [English](README.en.md)
+
 # release-readiness-agent
 
 Agrega las señales de QA que ya existen para una release (ejecución de tests, seguridad,

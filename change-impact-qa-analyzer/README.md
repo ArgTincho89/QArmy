@@ -1,3 +1,5 @@
+**Español** | [English](README.en.md)
+
 # change-impact-qa-analyzer
 
 Toma el rango de commits de una release (o los últimos 20 si no hay tag/rama de release

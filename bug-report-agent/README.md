@@ -1,3 +1,5 @@
+**Español** | [English](README.en.md)
+
 # bug-report-agent
 
 Convierte una observación cruda de un bug (de testing exploratorio, un test que falla, un

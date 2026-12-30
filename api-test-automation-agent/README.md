@@ -1,3 +1,5 @@
+**Español** | [English](README.en.md)
+
 # api-test-automation-agent
 
 Convierte un documento de diseño de casos de prueba de API (una tabla de TCs, con o sin

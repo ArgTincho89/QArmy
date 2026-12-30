@@ -1,3 +1,5 @@
+**Español** | [English](README.en.md)
+
 # qa-strategy-agent
 
 Redacta un documento formal de Quality Strategy (.md) para presentarle a un cliente: tipos de

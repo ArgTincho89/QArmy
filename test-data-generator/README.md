@@ -1,3 +1,5 @@
+**Español** | [English](README.en.md)
+
 # test-data-generator
 
 Genera datos de prueba sintéticos realistas para un schema, payload de API o tabla —

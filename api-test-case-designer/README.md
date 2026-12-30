@@ -1,3 +1,5 @@
+**Español** | [English](README.en.md)
+
 # api-test-case-designer
 
 Diseña el catálogo de casos de prueba para una API REST a partir del código fuente (no de

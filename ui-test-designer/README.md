@@ -1,3 +1,5 @@
+**Español** | [English](README.en.md)
+
 # ui-test-designer
 
 Agente independiente, listo para usarse aislado con Claude Code o incorporarse a cualquier framework de QA.

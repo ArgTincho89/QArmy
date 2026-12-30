@@ -1,3 +1,5 @@
+**Español** | [English](README.en.md)
+
 # unit-test-executor
 
 Ejecuta una suite de unit tests ya existente (pytest, unittest, Jest, Mocha, Vitest, JUnit) y

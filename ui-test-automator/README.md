@@ -1,3 +1,5 @@
+**Español** | [English](README.en.md)
+
 # ui-test-automator
 
 Convierte un documento de diseño de casos de prueba de UI (uno con IDs de test estables, p.ej. `UI-TC-001`) en una suite E2E ejecutable y mantenible, aplicando Page Object Model. Framework-agnóstico: detecta el stack del proyecto (Playwright, Cypress, Selenium Java/Python/C#, WebDriverIO) y automatiza en consecuencia. Solo Playwright/TypeScript trae una plantilla de código lista para usar (`skills/e2e-automation-testing-patterns/typescript_project_pattern/`); para el resto aplica los mismos principios de Page Object sin scaffold pre-armado, y lo dice explícitamente antes de generar código.

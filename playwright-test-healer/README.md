@@ -1,3 +1,5 @@
+**Español** | [English](README.en.md)
+
 # playwright-test-healer
 
 Diagnostica y repara tests de Playwright que fallan: corre la suite, depura cada falla contra evidencia real (DOM/consola/red), identifica la causa raíz, y aplica el fix más robusto y mantenible — nunca una corrección adivinada a partir del nombre del test. Nunca "sana" un test de regresión visual (eso requiere revisión humana de las imágenes de diff); en su lugar lo reporta como tal. Produce un log de healing con el antes/después y el motivo de cada cambio, y un checklist de auto-verificación antes de dar el trabajo por terminado.

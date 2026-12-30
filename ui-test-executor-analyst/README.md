@@ -1,3 +1,5 @@
+**Español** | [English](README.en.md)
+
 # ui-test-executor-analyst
 
 Ejecuta una suite de tests de UI ya escrita (Playwright, Cypress o Selenium/JUnit — detecta el framework por evidencia, nunca por defecto), y produce el paquete completo de evidencia de la corrida: resultados crudos del runner, un JSON normalizado (framework-agnóstico), un reporte HTML autocontenido con un esqueleto fijo y verificable, y un documento markdown de análisis de fallas con clasificación (mantenimiento de test / bug de aplicación / infraestructura) y un paquete de contexto para self-healing.

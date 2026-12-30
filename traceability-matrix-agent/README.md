@@ -1,3 +1,5 @@
+**Español** | [English](README.en.md)
+
 # traceability-matrix-agent
 
 Construye una matriz de trazabilidad requisitos↔casos de prueba, y reporta gaps en ambas

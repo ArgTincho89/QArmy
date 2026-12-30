@@ -1,3 +1,5 @@
+**Español** | [English](README.en.md)
+
 # bdd-scenario-writer
 
 Convierte un requisito, user story o criterios de aceptación en escenarios Gherkin

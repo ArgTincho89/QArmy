@@ -1,3 +1,5 @@
+**Español** | [English](README.en.md)
+
 # sast-security-agent
 
 Orquestador fino sobre Semgrep: detecta los lenguajes del proyecto, arma el plan de rulesets

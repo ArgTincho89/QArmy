@@ -1,3 +1,5 @@
+**Español** | [English](README.en.md)
+
 # flaky-test-detector
 
 Identifica qué tests son flaky (pasan/fallan sin que haya cambiado el código) a partir del

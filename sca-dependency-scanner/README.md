@@ -1,3 +1,5 @@
+**Español** | [English](README.en.md)
+
 # sca-dependency-scanner
 
 Hace Software Composition Analysis: busca vulnerabilidades conocidas, versiones desactualizadas

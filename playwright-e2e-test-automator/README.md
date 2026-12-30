@@ -1,3 +1,5 @@
+**Español** | [English](README.en.md)
+
 # playwright-e2e-test-automator
 
 Convierte una suite de test **ya redactada en Markdown**, con su propia estructura (`Suite_Name` / `ID` / `TC_Name` / Preconditions / Steps / Postconditions / Traceability Matrix), en código Playwright/TypeScript ejecutable — preservando esa estructura de documento byte a byte, sin re-derivarla a otro esquema de IDs.
